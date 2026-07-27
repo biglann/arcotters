@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0f1613;
+  color: #f1e9d8;
+}
+
+::selection {
+  background-color: rgba(111, 160, 92, 0.35);
+  color: #f1e9d8;
+}
+
+/* Waypoint marker: the recurring pixel-diamond signature used as a bullet,
+   roadmap node, and section marker throughout the site. */
+.waypoint {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  background-color: #e3a15b;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.waypoint-glow {
+  box-shadow: 0 0 16px 2px rgba(227, 161, 91, 0.55);
+}
+
+/* Glass panel used for cards, nav, and form surfaces over the dark base. */
+.glass {
+  background: rgba(241, 233, 216, 0.05);
+  border: 1px solid rgba(241, 233, 216, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-strong {
+  background: rgba(20, 29, 24, 0.7);
+  border: 1px solid rgba(241, 233, 216, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Pixel-notched corners: the visual signature carried over from the
+   collection artwork, applied sparingly to hero panel + primary CTAs. */
+.pixel-notch {
+  clip-path: polygon(
+    0 10px, 10px 10px, 10px 0,
+    calc(100% - 10px) 0, calc(100% - 10px) 10px, 100% 10px,
+    100% calc(100% - 10px), calc(100% - 10px) calc(100% - 10px), calc(100% - 10px) 100%,
+    10px 100%, 10px calc(100% - 10px), 0 calc(100% - 10px)
+  );
+}
+
+.pixel-notch-sm {
+  clip-path: polygon(
+    0 6px, 6px 6px, 6px 0,
+    calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%,
+    6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px)
+  );
+}
+
+.text-gradient-amber {
+  background-image: linear-gradient(120deg, #f0c08a 0%, #e3a15b 45%, #8fbb7c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
